@@ -127,6 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40812b62c1e00c14a8eb4c82611cf47c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BodyIntinialiser
+  objectType: 1
   bodyType: 1
 --- !u!50 &3832198724502139118
 Rigidbody2D:

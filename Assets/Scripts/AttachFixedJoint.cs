@@ -18,15 +18,15 @@ public class AttachFixedJoint : MonoBehaviour
     [ContextMenu("Make Fixed Joint")]
     public void MakeJoint()
     {
-        transform.SetParent(target);
+        var targetpos = target.InverseTransformPoint(gameObject.transform.position);
+        
         Rigidbody2D myRB = gameObject.AddComponent<Rigidbody2D>();
         myRB.bodyType = RigidbodyType2D.Kinematic;
         
         targetfj = target.AddComponent<FixedJoint2D>();
         targetfj.connectedBody = myRB;
-        targetfj.anchor = new Vector2(transform.localPosition.x,transform.localPosition.y);
+        targetfj.anchor = targetpos;
 
-        transform.SetParent(null);
     }
     Transform GetNearByCollider(Collider2D current)
     {
