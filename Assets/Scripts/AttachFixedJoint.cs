@@ -2,17 +2,25 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class AttachFixedJoint : MonoBehaviour
+
+public class AttachFixedJoint : AnchorActivator
 {
     public Sprite RotatorTrue,RotatorFalse;
     [SerializeField]Transform target;
     FixedJoint2D targetfj;
-    Vector2 touchOffset;
+    Vector3 touchOffset;
     bool JointAttached = false;
+    Rigidbody2D myRB;
 
+
+    
     void Update()
     {
         CheckForCollider();
+        // if (isRotating)
+        // {
+        //     Rotate();
+        // }
     }
 
     [ContextMenu("Make Fixed Joint")]
@@ -20,7 +28,7 @@ public class AttachFixedJoint : MonoBehaviour
     {
         var targetpos = target.InverseTransformPoint(gameObject.transform.position);
         
-        Rigidbody2D myRB = gameObject.AddComponent<Rigidbody2D>();
+        myRB = gameObject.AddComponent<Rigidbody2D>();
         myRB.bodyType = RigidbodyType2D.Kinematic;
         
         targetfj = target.AddComponent<FixedJoint2D>();
@@ -55,11 +63,19 @@ public class AttachFixedJoint : MonoBehaviour
     {
        ConstructFixedJoint();
     }
+
+    public override void Activate()
+    {
+        CheckForCollider();
+        ConstructFixedJoint();
+    }
     Vector3 mousePosition()
     {
        var mousePoint =  Input.mousePosition;
        mousePoint.z = 10;
-       return Camera.main.ScreenToWorldPoint(mousePoint);
+       var pos = Camera.main.ScreenToWorldPoint(mousePoint);
+       pos.z=-5;
+       return pos;
     }
     void CheckForCollider()
     {
@@ -86,6 +102,22 @@ public class AttachFixedJoint : MonoBehaviour
             gameObject.GetComponent<SpriteRenderer>().sprite = RotatorFalse;
             JointAttached = false;
             Destroy(targetfj);
+            Destroy(myRB);
         }
     }
+    // void Rotate()
+    // {
+    //     if(rotationDirection == RotationDirection.Left)
+    //     {
+    //         myRB.angularVelocity = rotationSpeed;
+    //     }
+    //     else if (rotationDirection == RotationDirection.Right)
+    //     {
+    //         myRB.angularVelocity = -rotationSpeed;
+    //     }
+    // }
+    // public void StartRotate()
+    // {
+    //     isRotating = true;
+    // }
 }

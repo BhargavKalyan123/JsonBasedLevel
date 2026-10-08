@@ -47,6 +47,8 @@ public class AnchorMove : MonoBehaviour
     {
        var mousePoint =  Input.mousePosition;
        mousePoint.z = 10;
-       return Camera.main.ScreenToWorldPoint(mousePoint);
+       var pos = Camera.main.ScreenToWorldPoint(mousePoint);
+       pos.z=-5;
+       return pos;;
     }
 }

@@ -1,10 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class JointManager : MonoBehaviour
+public class JointManager : AnchorActivator
 {
     public static JointManager Instance;
     public Material ropeMaterial;
@@ -18,13 +19,10 @@ public class JointManager : MonoBehaviour
     GameObject createdRope;
     private void Awake() {
         Instance = this;
-    }
-
-    void Start()
-    {
         anchorOverlaps.Add(anchorLeft.GetComponent<Collider2D>(),null);
         anchorOverlaps.Add(anchorRight.GetComponent<Collider2D>(),null);
     }
+
 
     void Update()
     {
@@ -34,6 +32,9 @@ public class JointManager : MonoBehaviour
 
     public GameObject CreateJoint(Transform A,Transform B)
     {
+
+        Debug.Log("rope constructing....");
+
         GameObject rope = new GameObject("Rope");
         var lineChild = new GameObject("Line");
         lineChild.transform.SetParent(rope.transform);
@@ -99,6 +100,13 @@ public class JointManager : MonoBehaviour
             anchorOverlaps[item] = GetNearByBoxCollider(item);
         }
     }
+
+    public override void Activate()
+    {
+        CheckForOverlaps();
+        ConstructRope();
+    }
+
     public void ConstructRope()
     {
         if (bothAnchordOverlap() && !ropeconstructed)
@@ -110,6 +118,7 @@ public class JointManager : MonoBehaviour
         }
         else if(ropeconstructed && !bothAnchordOverlap())
         {
+
             ropeconstructed = false;
             Destroy(createdRope);
             anchorLeft.gameObject.GetComponent<SpriteRenderer>().sprite = AnchorFalse;

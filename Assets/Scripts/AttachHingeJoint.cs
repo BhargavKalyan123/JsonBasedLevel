@@ -2,7 +2,7 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class AttachHingeJoint : MonoBehaviour
+public class AttachHingeJoint : AnchorActivator
 {
     public Sprite RotatorTrue,RotatorFalse;
     [SerializeField]Transform target;
@@ -104,11 +104,19 @@ public class AttachHingeJoint : MonoBehaviour
     {
        ConstructHingeJoint();
     }
+
+    public override void Activate()
+    {
+        CheckForCollider();
+        ConstructHingeJoint();
+    }
     Vector3 mousePosition()
     {
-       var mousePoint =  Input.mousePosition;
-       mousePoint.z = 10;
-       return Camera.main.ScreenToWorldPoint(mousePoint);
+        var mousePoint =  Input.mousePosition;
+        mousePoint.z = 10;
+        var pos = Camera.main.ScreenToWorldPoint(mousePoint);
+        pos.z=-5;
+       return pos;
     }
     void CheckForCollider()
     {

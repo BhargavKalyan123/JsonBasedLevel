@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &5409515214428884499
+--- !u!1 &7380209147452967094
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,56 +8,41 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 12681027960921080}
-  - component: {fileID: 4512293843015162049}
-  - component: {fileID: 613566418249955267}
-  - component: {fileID: 8063112261697779393}
-  - component: {fileID: 1482131885902181306}
+  - component: {fileID: 8057871216458142141}
+  - component: {fileID: 3964800476133423778}
+  - component: {fileID: 6116489551892107516}
+  - component: {fileID: 4547166416953476278}
+  - component: {fileID: -3384126474070994705}
   m_Layer: 0
-  m_Name: RightRotator
+  m_Name: HingeJoint
   m_TagString: PhysicObject
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &12681027960921080
+--- !u!4 &8057871216458142141
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5409515214428884499}
+  m_GameObject: {fileID: 7380209147452967094}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -5}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4512293843015162049
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5409515214428884499}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc70af229b4ce0e489849e0a6731dce2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AttatchFixedJoint
-  RotatorTrue: {fileID: 21300000, guid: 870efc3625cb37c42a488f6e3f545c08, type: 3}
-  RotatorFalse: {fileID: 21300000, guid: 6f69a68eee0696d4cad2305cb3d63045, type: 3}
-  target: {fileID: 0}
---- !u!212 &613566418249955267
+--- !u!212 &3964800476133423778
 SpriteRenderer:
   serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5409515214428884499}
+  m_GameObject: {fileID: 7380209147452967094}
   m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
@@ -99,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 6f69a68eee0696d4cad2305cb3d63045, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6f678e6db8bf17c469c1106fbeddae1b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -110,13 +95,13 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!58 &8063112261697779393
+--- !u!58 &6116489551892107516
 CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5409515214428884499}
+  m_GameObject: {fileID: 7380209147452967094}
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
@@ -146,17 +131,32 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.4
---- !u!114 &1482131885902181306
+--- !u!114 &4547166416953476278
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5409515214428884499}
-  m_Enabled: 0
+  m_GameObject: {fileID: 7380209147452967094}
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f96edbd15a02dd49ae2382c7bb9b82c, type: 3}
+  m_Script: {fileID: 11500000, guid: e643c958ae0b979488764dd944993aa4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Rotator
-  rotationDirection: 0
-  rotationSpeed: 95
+  m_EditorClassIdentifier: Assembly-CSharp::AttachHingeJoint
+  RotatorTrue: {fileID: 21300000, guid: d108d421bcee10a4db824d8cddafc4b0, type: 3}
+  RotatorFalse: {fileID: 21300000, guid: 6f678e6db8bf17c469c1106fbeddae1b, type: 3}
+  target: {fileID: 0}
+--- !u!114 &-3384126474070994705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7380209147452967094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40812b62c1e00c14a8eb4c82611cf47c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BodyIntinialiser
+  objectType: 4
+  bodyType: 0
