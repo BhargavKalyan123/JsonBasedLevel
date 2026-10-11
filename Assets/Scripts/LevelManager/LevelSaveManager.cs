@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Runtime.InteropServices;
 using Unity.Mathematics;
-using Unity.VisualScripting;
 using UnityEngine;
 
   public enum ObjectType
@@ -16,12 +14,16 @@ using UnityEngine;
         RotatorLeft,
         RotatorRight,
         Hen
-
     }
 
 public class LevelSaveManager : MonoBehaviour
 {
-    string targetPath;
+    public static LevelSaveManager Instance;
+    void Awake()
+    {
+        Instance = this;
+    }
+    public string targetPath;
   
     [System.Serializable]
     public class LevelObject
@@ -39,7 +41,6 @@ public class LevelSaveManager : MonoBehaviour
             position.Add(leftAnchor);
             position.Add(rightAnchor);
         }
-
         public LevelObject(ObjectType objectType,Vector3 pos)
         {
             this.objectType = objectType;
@@ -47,22 +48,16 @@ public class LevelSaveManager : MonoBehaviour
             position = new List<Vector3>();
             position.Add(pos);
         }
-
     }
-
-
     [System.Serializable]
     public class Level
     {
         public List<LevelObject> levelObjects = new List<LevelObject>();
-
         public void AddRopeJoint(Vector3 leftAnchor,Vector3 rightAnchor)
         {
             var levelObject = new LevelObject(leftAnchor,rightAnchor);
             levelObjects.Add(levelObject);
         }
-
-        
         // public void AddLevelObject(ObjectType objectType,Vector3 pos,bool isLeft=false)
         // {
         //     var levelObject = new LevelObject(objectType,pos,isLeft);
@@ -74,41 +69,27 @@ public class LevelSaveManager : MonoBehaviour
             levelObjects.Add(levelObject);
         }
     }
-
     public Level currentLevel;
-
     private LevelLoadManager levelLoadManager;
 
     
     private void Start() {
-
-        
-        // List<string> levelNames = new List<string>
-        // {
-        
-        //     "level100",
-        //     "leve21",
-        //     "leve1",
-        //     "a124"
-        // };
-
-
-        // levelNames.Sort();
-
-        // foreach (var item in levelNames)
-        // {
-        //     Debug.Log(item);
-        // }
-        
         levelLoadManager = GetComponent<LevelLoadManager>();
         InitialseSaveFolder();
+        LoadLevelIfAny();
     }
 
-
-    public void Save()
+    void LoadLevelIfAny()
     {
-        
-        var savePath = Path.Join(targetPath,"Level.json");
+        if (PlayerPrefs.HasKey("LevelToLoad"))
+        {
+            LoadLevel(PlayerPrefs.GetString("LevelToLoad"));
+        }
+    }
+
+    public void Save(String fileName)
+    {
+        var savePath = Path.Join(targetPath,$"{fileName}.json");
         foreach (var item in FindObjectsByType<BodyIntinialiser>())
         {
             if(item.objectType == ObjectType.RopeAnchor)
@@ -149,6 +130,7 @@ public class LevelSaveManager : MonoBehaviour
         var levelInJson = JsonUtility.ToJson(currentLevel);
         File.WriteAllText(savePath,levelInJson);
         Debug.Log("SAVED!");
+        UIManager.Instance.LevelSavePanel.SetActive(false);
     }
 
     Vector3 WPtoVP(Vector3 pos)
@@ -166,25 +148,24 @@ public class LevelSaveManager : MonoBehaviour
     void InitialseSaveFolder()
     {
         var basePath = Application.dataPath;
-        targetPath = Path.Join(basePath,"SavedLevel"); 
+        targetPath = Path.Join(basePath, "Resources", "SavedLevel");
         Directory.CreateDirectory(targetPath);
     }
-    public void LoadLevel()
+    public void LoadLevel(String name)
     {
-        Load("Level");
+        Load(name);
 
         ActivateAllAnchors();
     }
 
     void ActivateAllAnchors()
     {
-
         foreach (var item in FindObjectsByType<AnchorActivator>())
         {
             item.Activate();
         }
     }
-    void Load(string fileName)
+    public void Load(string fileName)
     {
         var path = Path.Join(targetPath, $"{fileName}.json");
         if (File.Exists(path))

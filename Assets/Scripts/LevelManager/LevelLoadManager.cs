@@ -4,16 +4,21 @@ using UnityEngine;
 
 public class LevelLoadManager : MonoBehaviour
 {
+    public static LevelLoadManager Instance;
+    void Awake()
+    {
+        Instance = this;
+    }
+    [System.Serializable]
 
-
-[System.Serializable]
     public class ObjectTypePrefab
     {
         public ObjectType objectType;
-        public GameObject connectedPrefab;    
+        public GameObject connectedPrefab;
+        public Sprite ConnectedSprite;   
     }
 
-    [SerializeField]private List<ObjectTypePrefab> objectTypePrefabs;
+    [SerializeField]public List<ObjectTypePrefab> objectTypePrefabs;
     
 
     public GameObject SpawnAndLoad(ObjectType objectType)
